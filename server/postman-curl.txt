@@ -1,0 +1,48 @@
+# Проверки через Postman (cURL-вставка)
+
+В Postman (Lightweight API Client) вставь команду в строку URL и нажми Enter — метод, заголовки и тело подставятся сами. Потом «Send» и скриншот (Win+Shift+S).
+
+## 3. Создание заказа (201)
+
+```
+curl -X POST http://localhost:4000/api/orders -H "Content-Type: application/json" -H "x-user-id: 1" -d "{\"productId\":1,\"quantity\":2}"
+```
+
+## 3. Заказ больше остатка (400)
+
+```
+curl -X POST http://localhost:4000/api/orders -H "Content-Type: application/json" -H "x-user-id: 1" -d "{\"productId\":2,\"quantity\":999}"
+```
+
+## 4. Отмена заказа (200)
+
+```
+curl -X PATCH http://localhost:4000/api/orders/4 -H "Content-Type: application/json" -H "x-user-id: 1" -d "{\"status\":\"cancelled\"}"
+```
+
+## 4. Повторная отмена (400)
+
+```
+curl -X PATCH http://localhost:4000/api/orders/4 -H "Content-Type: application/json" -H "x-user-id: 1" -d "{\"status\":\"cancelled\"}"
+```
+
+## 5. Удаление менеджером (403)
+
+```
+curl -X DELETE http://localhost:4000/api/orders/5 -H "x-user-id: 3"
+```
+
+## 5. Удаление администратором (200)
+
+```
+curl -X DELETE http://localhost:4000/api/orders/5 -H "x-user-id: 4"
+```
+
+## Если нужен чистый старт
+
+```
+cd C:\demo-shop-react\server
+node seed.js
+```
+
+После seed: заказ из пункта 3 получит id 4, следующий — 5.
