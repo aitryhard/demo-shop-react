@@ -1,0 +1,218 @@
+/* Дополнения к app.css: блоки, которые нужны карточке товара, заказам и модальным окнам. */
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 6px 0 0;
+}
+
+.guest-hint {
+  border-left: 4px solid var(--info-border);
+  color: #1e3a8a;
+}
+
+.detail-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+
+.order-form {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.draft-box {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.draft-title {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.draft-total {
+  margin: 10px 0 0;
+  text-align: right;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.orders-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.creator {
+  margin-bottom: 18px;
+}
+
+.creator-title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.creator-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.creator-row .input,
+.creator-row .select {
+  max-width: 340px;
+}
+
+.creator-products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 230px;
+  overflow: auto;
+  margin: 10px 0;
+}
+
+.creator-product {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.creator-product.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+.creator-product-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.creator-picker {
+  margin: 10px 0;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-card {
+  margin-bottom: 0;
+}
+
+.order-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.order-number {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.order-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.order-date .input {
+  width: 170px;
+}
+
+.order-date-text {
+  font-weight: 600;
+}
+
+.order-sum {
+  margin-top: 8px;
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.order-items {
+  margin-top: 12px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.modal {
+  width: 100%;
+  max-width: 460px;
+  padding: 22px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.modal-text {
+  margin: 0 0 16px;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .creator-products {
+    grid-template-columns: 1fr;
+  }
+
+  .creator-row .input,
+  .creator-row .select {
+    max-width: none;
+  }
+}
