@@ -106,3 +106,18 @@ const previousMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
 ## Что дальше
 
 Работа с данными вынесена в `services/storage.js` и `utils/catalogLogic.js`, поэтому при подключении Django API достаточно заменить `loadFromStorage` / `saveToStorage` на `fetch()` — экраны и компоненты менять не нужно.
+
+## Серверная часть (REST API)
+
+В папке [`server/`](server/README.md) — REST API на **Node.js + Express + Sequelize + PostgreSQL** для этого же приложения: авторизация по логину, каталог с поиском/фильтром/сортировкой, скидка 25%, заказы со списанием остатков и разграничением прав.
+
+```bash
+cd server
+npm install
+createdb -U postgres de_store
+cp .env.example .env
+npm run seed
+npm run dev
+```
+
+Скриншоты проверок — в `server/screenshots/`.
